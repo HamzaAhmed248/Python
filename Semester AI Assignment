@@ -1,0 +1,262 @@
+# Python
+Semester AI Assignment
+
+
+                                                                    Assignment 1
+
+student ={
+    "students": ["hamza","ali"],
+    "age": [19,20],
+    "maths": [80,90],
+    "physics": [70,80],
+    "chemistry": [70,80]
+}
+[{},{},{}]
+avvg=[]
+for i in range(len(student)):
+    mark = [student["maths"][i], student["physics"][i], student["chemistry"][i]]
+    avg = sum(mark) / len(mark)
+    avvg.append(avg)
+
+
+tind = 0
+for i in range(1, len(avvg)):
+    if avvg[i] > avvg[tind]:
+        top_index = i
+
+print("Topper:", student["student"][tind], "with average:", avvg[tind])
+
+
+
+adata = [
+    (101, ['P', 'A', 'P', 'P', 'P']),
+    (102, ['P', 'P', 'A', 'P', 'A']),
+    (103, ['A', 'A', 'P', 'P', 'P']),
+    (104, ['P', 'P', 'P', 'P', 'P'])
+]
+
+def attendance_percentage(adata):
+    perdic={}
+    for i in range(len(adata)):
+        sid=adata[i][0]
+        rec=adata[i][1]
+        tday=len(rec)
+        pday=0
+        for r in rec:
+            if r=="P":
+              pday+=1
+        per=(pday/tday)*100
+        perdic[sid] = per
+    return perdic
+
+def LAP(adata,treshhold):
+    sidflist=[]
+    for k,v in adata:
+        if v<=treshhold:
+            sidflist.append(k)
+    return sidflist
+
+def daily_absences(attendance_data):
+    return [day.count("A") for day in zip(*[record[1] for record in attendance_data])]
+
+perdic = attendance_percentage(adata)
+low_students = LAP(perdic, 75)
+daily_abs = daily_absences(adata)
+
+print("Attendance Percentage per Student:")
+for sid, per in perdic.items():
+    print(f"Student ID {sid}: {per:.2f}%")
+
+print("\nStudents below 75% attendance:")
+print(low_students)
+
+print("\nTotal absences per day:")
+print(daily_abs)
+
+
+
+
+
+s1 = {"student": "Hamza","age": 19,"maths": 80,"physics": 70,"chemistry": 90}
+s2 = {"student": "Ali","age": 20,"maths": 85,"physics": 75,"chemistry": 88}
+s3 = { "student": "Ahsan","age": 18,"maths": 78,"physics": 82,"chemistry": 80}
+sd = [s1, s2, s3]
+avvg=[]
+for s in sd:
+    print(s)
+    mark = [s["maths"], s["physics"], s["chemistry"]]
+    name=[s["student"]]
+    avg = sum(mark) / len(mark)
+    avvg.append({"AVG": avg, "N": name})
+
+print(avvg)
+high = avvg[0]["AVG"]
+tpr = avvg[0]
+for sa in avvg:
+    if sa["AVG"] > high:
+        high = sa["AVG"]
+        tpr = sa
+
+name="Name:", tpr["N"]
+print(name)
+
+
+
+list1=[1,2,[32,54,[3,4],5],6]
+flat = []
+for item in list1:
+    if type(item) == list:
+        for i in item:
+            if type(i) == list:
+                for j in i:
+                    flat.append(j)
+            elif type(i) == int:
+                flat.append(i)
+    elif type(item) == int:
+        flat.append(item)
+
+
+print(flat)
+newsum=sum(flat)
+print(newsum)
+
+                                                                            Assignment 2
+GPS
+QNo.5
+
+operators = [
+
+    {
+        "action": "P and Q cross to side2",
+        "preconds": ["P side1", "Q side1", "Lantern side1"],
+        "add": ["P side2", "Q side2", "Lantern side2"],
+        "delete": ["P side1", "Q side1", "Lantern side1"]
+    },
+
+    {
+        "action": "P returns to side1",
+        "preconds": ["P side2", "Lantern side2"],
+        "add": ["P side1", "Lantern side1"],
+        "delete": ["P side2", "Lantern side2"]
+    },
+
+    {
+        "action": "R and S cross to side2",
+        "preconds": ["R side1", "S side1", "Lantern side1"],
+        "add": ["R side2", "S side2", "Lantern side2"],
+        "delete": ["R side1", "S side1", "Lantern side1"]
+    },
+
+    {
+        "action": "Q returns to side1",
+        "preconds": ["Q side2", "Lantern side2"],
+        "add": ["Q side1", "Lantern side1"],
+        "delete": ["Q side2", "Lantern side2"]
+    },
+
+    {
+        "action": "P and Q cross again to side2",
+        "preconds": ["P side1", "Q side1", "Lantern side1"],
+        "add": ["P side2", "Q side2", "Lantern side2"],
+        "delete": ["P side1", "Q side1", "Lantern side1"]
+    }
+]
+
+GPS
+QNo.4
+
+disk_ops = [
+    {
+        "action": "Move green disk on table",
+        "preconds": ["green-disk-on-pole", "green-disk-on-top"],
+        "add": ["green-disk-on-table", "blue-disk-on-top"],
+        "delete": ["green-disk-on-pole", "green-disk-on-top"]
+    },
+    {
+        "action": "Move blue disk on table",
+        "preconds": ["blue-disk-on-pole", "blue-disk-on-top"],
+        "add": ["blue-disk-on-table", "red-disk-free"],
+        "delete": ["blue-disk-on-pole", "blue-disk-on-top"]
+    },
+    {
+        "action": "Move red disk on table",
+        "preconds": ["red-disk-on-pole", "red-disk-free"],
+        "add": ["red-disk-on-table", "pole-empty"],
+        "delete": ["red-disk-on-pole"]
+    },
+    {
+        "action": "Move green disk back on pole",
+        "preconds": ["green-disk-on-table", "pole-empty"],
+        "add": ["green-disk-on-pole", "green-disk-on-top"],
+        "delete": ["green-disk-on-table", "pole-empty"]
+    },
+    {
+        "action": "Move blue disk back on pole",
+        "preconds": ["blue-disk-on-table", "green-disk-on-pole", "green-disk-on-top"],
+        "add": ["blue-disk-on-pole", "blue-disk-back-on-top"],
+        "delete": ["blue-disk-on-table", "green-disk-on-top"]
+    },
+    {
+        "action": "Move red disk back on pole",
+        "preconds": ["red-disk-on-table", "blue-disk-back-on-top"],
+        "add": ["red-disk-on-pole", "red-disk-on-top"],
+        "delete": ["red-disk-on-table", "blue-disk-back-on-top"]
+    }
+]
+
+QNo.2
+
+products = {
+"Electronics": {"Laptop": 1200, "Phone": 800},
+"Clothes": {"Shirt": 50, "Shoes": 100},
+"Grocery": {"Rice": 20, "Milk": 10}
+}
+flat1=[]
+for key,values in att.items():
+    print(key, values)
+    for value in values:
+        if type(values) == chr and values=='P':
+            flat1.append(value)
+        elif type(values) == list:
+            for i in values:
+                if type(i) == chr and i=='P':
+                    flat1.append(value)
+
+
+QNo.3
+
+lst = [1, [2, [3, 4], 5], 6]
+flat=[]
+def nl2(lst ,flat):
+    for item in lst:
+        if type(item) == int:
+            flat.append(item)
+        elif type(item) == list:
+            nl2(item ,flat)
+        elif lst==[]:
+            return flat
+    return flat
+nflat=nl2(lst,flat)
+print(nflat)
+
+
+
+QNo.1
+
+list1=[1,2,[32,54,[3,4],5],6]
+flat = []
+for item in list1:
+    if type(item) == list:
+        for i in item:
+            if type(i) == list:
+                for j in i:
+                    flat.append(j)
+            elif type(i) == int:
+                flat.append(i)
+    elif type(item) == int:
+        flat.append(item)
+
+
+print(flat)
+newsum=sum(flat)
+print(newsum)
