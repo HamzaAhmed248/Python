@@ -260,3 +260,33 @@ for item in list1:
 print(flat)
 newsum=sum(flat)
 print(newsum)
+
+
+                                                        Assignment 3
+
+QNo.2
+
+print(match( '?a my name is ?n', 'hello my name is ali'))
+
+P = ['?a', 'my', 'name', 'is', '?n'] I = ['hello', 'my', 'name', 'is', 'ali'] B = None
+
+P = ?a I = hello B = {}
+
+P = ['my', 'name', 'is', '?n'] I = ['my', 'name', 'is', 'ali'] B = {'a': ['hello']}
+
+P = my I = my B = {'a': ['hello']}
+
+P = ['name', 'is', '?n'] I = ['name', 'is', 'ali'] B = {'a': ['hello']}
+
+P = name I = name B = {'a': ['hello']}
+
+P = ['is', '?n'] I = ['is', 'ali'] B = {'a': ['hello']}
+
+P = is I = is B = {'a': ['hello']}
+
+P = ['?n'] I = ['ali'] B = {'a': ['hello']}
+
+P = ?n I = ali B = {'a': ['hello']}
+
+P = [] I = [] B = {'a': ['hello'], 'n': ['ali']}
+
